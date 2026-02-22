@@ -1,0 +1,321 @@
+/* #root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+} */
+:root {
+  --bg: #080c12;
+  /* Page background */
+  --surface: #0f1520;
+  /* Card background */
+  --surface-alt: #161e2e;
+  /* Slightly lighter surface */
+  --border: #1e2a3d;
+  /* Subtle borders */
+  --accent: #3de8a0;
+  /* Primary green accent */
+  --accent-warm: #f5a623;
+  /* Secondary warm accent */
+  --text: #d5bdafd7;
+  /* Primary text */
+  --text-muted: #6b7d9a;
+  /* Secondary/muted text */
+  --radius: 14px;
+  /* Card corner radius */
+  --transition: 0.28s ease;
+  /* Reusable transition speed */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, 'Segoe UI', 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(90deg,
+      rgba(0, 255, 0, 0.08) 0px,
+      rgba(0, 255, 0, 0.08) 1px,
+      transparent 1px,
+      transparent 8px);
+  /*I used this to create a background with stripes. As seen the background is black
+      and stripes are a shade of green. The numbers(pixels) in front are to specify the size of each line. The degree is to specify vertical.*/
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Page layout */
+.page {
+  /*This class centers content and constraints max-width */
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* GRID AND CARD */
+/* repeat(auto-fill, minmax(240px, 1fr)) means:
+         - "auto-fill": create as many columns as fit
+         - "minmax(240px, 1fr)": each column is min 240px, max 1 fraction
+         → Result: 1 col on mobile, 2 on tablet, 3–4 on desktop
+              */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  /* clips the image to the card's rounded corners */
+  cursor: pointer;
+  position: relative;
+  /*
+        Transitions on the card itself animate the "lift" effect on hover.
+        Only transitioning the specific properties needed 
+   */
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+/*CARD IMAGE*/
+.card-artwork {
+  aspect-ratio: 1 / 1;
+  /*always a perfect square*/
+  position: relative;
+  /*so that the overlay can be positioned inside*/
+  overflow: hidden;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* crops image to fill container without distortion */
+  display: block;
+  /* removes inline image gap */
+  transition: transform 0.4s ease;
+}
+
+.card:hover {
+   transform: translateY(-6px);
+  /*Lift up*/
+  border-color: rgba(61, 232, 160, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(61, 232, 160, 0.1);
+  /*subtle glow around the border*/
+  opacity: 1;
+}
+
+
+/* Badge in top corner (e.g. "NEW", "HOT") */
+.card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+  pointer-events: none;
+  /* click passes through badge to card below */
+}
+
+.badge--new {
+  background: var(--accent);
+  color: #080c12;
+}
+
+.badge--hot {
+  background: var(--accent-warm);
+  color: #080c12;
+}
+
+
+/* CARD BODY */
+.card--body {
+  padding: 16px;
+}
+
+.cardTop-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-family: sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  /* The following used together create a single-line trunication with"..." if texts overflow */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-duration {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 300;
+  white-space: nowrap;
+  flex-shrink: 0;
+  /*prevents the duration from shrinking when title is long */
+}
+
+.card-artist {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.card-genre {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--surface-alt);
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+/* LIKE HEART BUTTON */
+.btn-like {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 16px;
+  padding: 4px;
+  line-height: 1;
+  transition: all 0.2s ease-in;
+}
+
+.btn-like:hover {
+  color: #ff6b8a;
+  transform: scale(1.25);
+}
+
+.btn-like--liked {
+  color: #ff6b8a;
+}
+
+/* Featured cards */
+
+.card-featured {
+  grid-column: span 2;
+  display: flex;
+  /* override to horizontal layout */
+  flex-direction: row;
+}
+
+.card-featured .card-artwork {
+  width: 200px;
+  flex-shrink: 0;
+  /* don't let artwork shrink */
+  aspect-ratio: unset;
+  /* override the square ratio */
+}
+
+.card-featured .card--body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.card-featured .card-title {
+  font-size: 18px;
+  white-space: normal;
+}
+
+.card-featured .card-artist {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.featured-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-style: italic;
+}
+
+/* On screens < 560px, the featured card goes back to normal layout
+      (single column, stacked). Making it a responsive design */
+
+@media (max-width: 560px) {
+  .card-featured {
+    grid-column: span 1;
+    flex-direction: column;
+  }
+
+  .card-featured
+  .card-artwork {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+}
