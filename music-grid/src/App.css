@@ -126,6 +126,7 @@ body {
 
 /*CARD IMAGE*/
 .card-artwork {
+  flex: 1.5;  /*takes 1.5x more space than the body */
   aspect-ratio: 1 / 1;
   /*always a perfect square*/
   position: relative;
@@ -181,6 +182,7 @@ body {
 
 /* CARD BODY */
 .card--body {
+  flex: 1; /*takes the remaining space left by the img(artwork)*/
   padding: 16px;
 }
 
@@ -269,6 +271,7 @@ body {
   display: flex;
   /* override to horizontal layout */
   flex-direction: row;
+  
 }
 
 .card-featured .card-artwork {

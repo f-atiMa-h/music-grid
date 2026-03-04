@@ -1,7 +1,15 @@
 import React from "react";
+import { useState } from "react";
 import "./App.css";
 
 export default function musicGrid() {
+
+  const [toggleOn, setToggleOn] = useState(false);
+
+  function setToggle (){
+    setToggleOn(prev => !prev)
+  }
+
   return (
 
     <div className="page">
@@ -41,7 +49,9 @@ export default function musicGrid() {
                   5:47
                 </span>
 
-                <button className="btn-like">♡</button>
+                <button className={`btn-like $toggleOn ? "btn-like--liked" : ""`} 
+                onClick = {setToggle}>
+                  {toggleOn ? "♥" : "♡"}</button>
               </div>
             </div>
           </div>
@@ -65,7 +75,9 @@ export default function musicGrid() {
             <div className="card-artist">LSP</div>
             <div className="card-footer">
               <span className="card-genre">Electronic</span>
-              <button className="btn-like">♡</button>
+              <button className={`btn-like $toggleOn ? "btn-like--liked" : ""`} 
+                onClick = {setToggle}>
+                  {toggleOn ? "♥" : "♡"}</button>
             </div>
           </div>
         </article>
@@ -88,7 +100,9 @@ export default function musicGrid() {
             <div className="card-artist">Rose Ade</div>
             <div className="card-footer">
               <span className="card-genre">Indie/Folk</span>
-              <button className="btn-like">♡</button>
+              <button className={`btn-like $toggleOn ? "btn-like--liked" : ""`} 
+                onClick = {setToggle}>
+                  {toggleOn ? "♥" : "♡"}</button>
             </div>
           </div>
         </article>
@@ -126,7 +140,9 @@ export default function musicGrid() {
                 <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>
                   5:47
                 </span>
-                <button className="btn-like">♡</button>
+                <button className={`btn-like $toggleOn ? "btn-like--liked" : ""`} 
+                onClick = {setToggle}>
+                  {toggleOn ? "♥" : "♡"}</button>
               </div>
             </div>
           </div>
